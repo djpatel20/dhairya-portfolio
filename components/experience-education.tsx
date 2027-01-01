@@ -15,7 +15,7 @@ export function ExperienceSection() {
 
   return (
     <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
-      <h2 className="mb-5 font-pixel text-3xl font-semibold">Experience</h2>
+      <h2 className="mb-5 font-pixel text-3xl">Experience</h2>
 
       <div className="space-y-6">
         {EXPERIENCE_GROUPS.map((group) => (
@@ -91,7 +91,7 @@ export function EducationSection() {
 
   return (
     <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
-      <h2 className="mb-5 font-pixel text-3xl font-semibold">Education</h2>
+      <h2 className="mb-5 font-pixel text-3xl">Education</h2>
 
       <div className="space-y-6">
         {EDUCATION_ITEMS.map((edu) => {

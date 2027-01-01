@@ -100,8 +100,8 @@ body {
 }
 
 .font-pixel {
-  font-family: var(--font-geist-pixel-square), var(--font-geist-mono), monospace;
-  font-weight: 500;
+  font-family: var(--font-geist-pixel-square), var(--font-geist-mono), monospace !important;
+  font-weight: 500 !important;
 }
 
 /* Full-bleed 1px horizontal hairlines matching jdhruv.dev */

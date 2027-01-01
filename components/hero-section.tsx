@@ -46,19 +46,21 @@ export function HeroSection() {
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5">
         <div className="flex items-center gap-4 sm:gap-5">
-          {/* Avatar with CRT glitch swap */}
-          <div
-            className={`relative size-24 sm:size-28 shrink-0 overflow-hidden rounded-xl border border-border bg-card avatar-scanlines ${
-              isGlitching ? "avatar-glitch-active" : ""
-            }`}
-          >
-            <img
-              src={useIllustrated ? "/pfp1.png" : "/pfp2.jpg"}
-              alt={PROFILE.name}
-              className={`size-full object-cover ${
-                useIllustrated ? "" : "scale-110 object-top"
+          {/* Double-framed Avatar with CRT glitch swap */}
+          <div className="shrink-0 rounded-2xl border border-edge bg-card p-1">
+            <div
+              className={`relative size-24 sm:size-28 overflow-hidden rounded-xl border border-border bg-background avatar-scanlines ${
+                isGlitching ? "avatar-glitch-active" : ""
               }`}
-            />
+            >
+              <img
+                src={useIllustrated ? "/pfp1.png" : "/pfp2.jpg"}
+                alt={PROFILE.name}
+                className={`size-full object-cover ${
+                  useIllustrated ? "" : "scale-110 object-top"
+                }`}
+              />
+            </div>
           </div>
 
           <div className="space-y-1">

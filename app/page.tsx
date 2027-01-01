@@ -41,7 +41,7 @@ export default function HomePage() {
 
       {/* About Section */}
       <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
-        <h2 className="mb-4 font-pixel text-3xl font-semibold">About</h2>
+        <h2 className="mb-4 font-pixel text-3xl">About</h2>
 
         <ul className="space-y-3 pl-4 text-sm sm:text-[15px] leading-relaxed text-muted-foreground list-disc">
           {PROFILE.aboutBullets.map((bullet, idx) => (
@@ -86,7 +86,7 @@ export default function HomePage() {
 
       {/* Connect Section */}
       <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
-        <h2 className="mb-4 font-pixel text-3xl font-semibold">Connect</h2>
+        <h2 className="mb-4 font-pixel text-3xl">Connect</h2>
 
         <div className="flex flex-wrap gap-2.5">
           {connectLinks.map((item) => {
@@ -97,7 +97,7 @@ export default function HomePage() {
                 href={item.href}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noreferrer" : undefined}
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-xs sm:text-sm text-foreground transition-colors hover:border-foreground/30 hover:bg-accent"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-secondary/40 px-3 py-1.5 text-xs sm:text-sm text-foreground transition-colors hover:border-foreground/30 hover:bg-secondary/80"
               >
                 <Icon className="size-4 text-muted-foreground" />
                 <span>{item.label}</span>

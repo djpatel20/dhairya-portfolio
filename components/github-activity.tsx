@@ -121,7 +121,7 @@ export function GitHubActivity() {
   return (
     <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-pixel text-3xl font-semibold">GitHub Activity</h2>
+        <h2 className="font-pixel text-3xl">GitHub Activity</h2>
         <div className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
           <RefreshCw className="size-3" />
           <span>{codedToday ? "Coded today" : "Didn't code today"}</span>
