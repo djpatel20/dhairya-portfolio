@@ -40,6 +40,28 @@ export function Crosshair({
 }
 
 export function PixelMonogram({ text = "DP" }: { text?: string }) {
+  if (text === "DP") {
+    return (
+      <svg
+        viewBox="0 0 28 16"
+        className="h-5 w-auto text-foreground"
+        fill="currentColor"
+        shapeRendering="crispEdges"
+        aria-label="DP"
+      >
+        {/* Bold geometric pixel D */}
+        <rect x="0" y="1" width="3" height="14" />
+        <rect x="3" y="1" width="6" height="3" />
+        <rect x="3" y="12" width="6" height="3" />
+        <rect x="9" y="3" width="3" height="10" />
+        {/* Bold geometric pixel P */}
+        <rect x="15" y="1" width="3" height="14" />
+        <rect x="18" y="1" width="6" height="3" />
+        <rect x="18" y="7" width="6" height="3" />
+        <rect x="24" y="3" width="3" height="5" />
+      </svg>
+    );
+  }
   return (
     <span className="font-pixel text-xl font-bold tracking-tighter text-foreground select-none">
       {text}

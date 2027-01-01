@@ -8,9 +8,7 @@ import {
 } from "@/lib/portfolio-data";
 
 export function ExperienceSection() {
-  const [openIds, setOpenIds] = useState<Record<string, boolean>>({
-    "sigma-se": true,
-  });
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
 
   const toggle = (id: string) =>
     setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));

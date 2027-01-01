@@ -41,7 +41,7 @@ export function Navbar({
   return (
     <header
       data-affix={affix}
-      className="sticky top-0 z-50 w-full overflow-x-clip bg-background/95 backdrop-blur-xs px-2 pt-2 transition-shadow data-[affix=true]:shadow-[0_0_20px_rgba(0,0,0,0.25)]"
+      className="sticky top-0 z-50 w-full overflow-x-clip bg-background px-2 pt-2 transition-shadow data-[affix=true]:shadow-[0_0_20px_rgba(0,0,0,0.35)]"
     >
       <div className="mx-auto flex h-12 w-full items-center justify-between border-x border-edge px-4 md:max-w-3xl screen-line-before screen-line-after">
         <Link

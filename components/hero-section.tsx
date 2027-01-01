@@ -55,7 +55,9 @@ export function HeroSection() {
             <img
               src={useIllustrated ? "/pfp1.png" : "/pfp2.jpg"}
               alt={PROFILE.name}
-              className="size-full object-cover"
+              className={`size-full object-cover ${
+                useIllustrated ? "" : "scale-110 object-top"
+              }`}
             />
           </div>
 

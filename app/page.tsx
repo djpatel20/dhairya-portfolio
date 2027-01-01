@@ -97,7 +97,7 @@ export default function HomePage() {
                 href={item.href}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noreferrer" : undefined}
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm text-foreground transition-colors hover:border-foreground/30 hover:bg-accent"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-xs sm:text-sm text-foreground transition-colors hover:border-foreground/30 hover:bg-accent"
               >
                 <Icon className="size-4 text-muted-foreground" />
                 <span>{item.label}</span>

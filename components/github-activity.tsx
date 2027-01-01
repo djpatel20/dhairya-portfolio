@@ -49,23 +49,23 @@ export function GitHubActivity() {
 
   useEffect(() => {
     let active = true;
-    fetch(
-      `https://github-contributions-api.jogruber.de/v4/${PROFILE.handle}?y=last`
-    )
+    fetch("/api/github-contributions")
       .then((res) => res.json())
       .then((data) => {
-        if (!active || !data?.contributions) return;
-        const contribs: ContributionDay[] = data.contributions;
-        setDays(contribs);
-        const sum =
-          data.total?.lastYear ??
-          contribs.reduce((acc, d) => acc + d.count, 0);
-        setTotal(sum);
-        const last = contribs[contribs.length - 1];
-        setCodedToday(Boolean(last && last.count > 0));
+        if (!active) return;
+        const contribs: ContributionDay[] = Array.isArray(data?.contributions)
+          ? data.contributions
+          : [];
+        if (contribs.length > 0) {
+          setDays(contribs);
+          setTotal(typeof data.total === "number" ? data.total : 0);
+          const last = contribs[contribs.length - 1];
+          setCodedToday(Boolean(last && last.level > 0));
+          return;
+        }
+        throw new Error("Empty contributions");
       })
       .catch(() => {
-        // Fallback placeholder grid if external API is unreachable
         const fallback: ContributionDay[] = [];
         const now = new Date();
         for (let i = 364; i >= 0; i--) {
