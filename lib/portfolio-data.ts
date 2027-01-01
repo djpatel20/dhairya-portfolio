@@ -59,14 +59,14 @@ export const PROFILE = {
   linkedinUrl: "https://linkedin.com/in/dhairya-patel-9a91a1180",
   resumeUrl: "/resume.pdf",
   aboutBullets: [
-    "I'm a Modern AI-Enabled Software Engineer based in Ahmedabad, building production-grade web applications, scalable full-stack systems, and applied AI products.",
-    "At my core, I care deeply about clean, maintainable engineering: turning complex legacy systems into fast Next.js and NestJS applications, enforcing strict role-based security, and leveraging AI workflows to ship with speed and precision.",
-    "I see growth as continuous iteration — shipping real software, learning deeply from production challenges, and refining both craft and systems every day.",
+    "I'm a customer-facing, Modern AI-Enabled Full Stack Engineer with 3.5+ years of experience delivering end-to-end solutions for enterprise SaaS and CRM platforms using React, Next.js, Node.js, TypeScript, Python, and PostgreSQL.",
+    "I work directly with stakeholders to turn ambiguous business problems into working software — designing tailored architectures, building scalable RESTful APIs, optimizing databases and caching, integrating third-party platforms, and troubleshooting live production issues with full ownership.",
+    "Beyond core full-stack engineering, I build LLM-powered applications and Agentic AI workflows that automate real customer operations and ship measurable business impact.",
   ],
   nowBuilding: {
     label: "Currently focused on",
-    title: "Full-Stack Systems & Applied AI",
-    subtitle: "Next.js · TypeScript · NestJS · Gemini AI",
+    title: "Enterprise SaaS & Agentic AI Workflows",
+    subtitle: "React · Node.js · TypeScript · Python · PostgreSQL",
   },
   quote: {
     text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
