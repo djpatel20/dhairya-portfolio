@@ -83,7 +83,7 @@ export const EXPERIENCE_GROUPS: ExperienceGroup[] = [
         id: "sigma-se",
         role: "Software Engineer",
         type: "Full-time",
-        period: "01.2024—07.2026",
+        period: "01.2025—07.2026",
         bullets: [
           "Re-architected and migrated a 7-year-old legacy .NET ERP system onto a modern Next.js 14 + NestJS stack, significantly improving performance, maintainability, and scalability.",
           "Developed and shipped core ERP modules including asset management, rental agreements, purchase processing, and operational workflows.",
