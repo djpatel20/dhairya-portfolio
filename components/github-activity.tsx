@@ -121,7 +121,7 @@ export function GitHubActivity() {
   return (
     <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-pixel text-3xl">GitHub Activity</h2>
+        <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight">GitHub Activity</h2>
         <div className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
           <RefreshCw className="size-3" />
           <span>{codedToday ? "Coded today" : "Didn't code today"}</span>
@@ -138,7 +138,7 @@ export function GitHubActivity() {
               {monthLabels.map((m) => (
                 <span
                   key={`${m.label}-${m.index}`}
-                  style={{ left: `${32 + m.index * 12.6}px` }}
+                  style={{ left: `${32 + m.index * 13.4}px` }}
                   className="absolute"
                 >
                   {m.label}
@@ -162,7 +162,7 @@ export function GitHubActivity() {
                       const day = week[dIdx];
                       if (!day) {
                         return (
-                          <span key={dIdx} className="size-[10px] rounded-[2px]" />
+                          <span key={dIdx} className="size-[10.5px] rounded-[2px]" />
                         );
                       }
                       return (
@@ -171,7 +171,7 @@ export function GitHubActivity() {
                           onMouseEnter={() => setHovered(day)}
                           onMouseLeave={() => setHovered(null)}
                           title={`${day.count} contributions on ${day.date}`}
-                          className={`size-[10px] rounded-[2px] transition-colors ${getLevelClass(
+                          className={`size-[10.5px] rounded-[2px] transition-colors ${getLevelClass(
                             day.level
                           )} hover:ring-1 hover:ring-foreground/50`}
                         />

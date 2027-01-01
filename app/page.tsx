@@ -41,9 +41,9 @@ export default function HomePage() {
 
       {/* About Section */}
       <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
-        <h2 className="mb-4 font-pixel text-3xl">About</h2>
+        <h2 className="mb-4 font-sans text-2xl sm:text-3xl font-semibold tracking-tight">About</h2>
 
-        <ul className="space-y-3 pl-4 text-sm sm:text-[15px] leading-relaxed text-muted-foreground list-disc">
+        <ul className="space-y-3 pl-4 text-sm sm:text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300 list-disc">
           {PROFILE.aboutBullets.map((bullet, idx) => (
             <li key={idx}>{bullet}</li>
           ))}
@@ -86,7 +86,7 @@ export default function HomePage() {
 
       {/* Connect Section */}
       <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
-        <h2 className="mb-4 font-pixel text-3xl">Connect</h2>
+        <h2 className="mb-4 font-sans text-2xl sm:text-3xl font-semibold tracking-tight">Connect</h2>
 
         <div className="flex flex-wrap gap-2.5">
           {connectLinks.map((item) => {
@@ -125,7 +125,7 @@ export default function HomePage() {
       <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-6 py-12 text-center">
         <div className="mx-auto max-w-xl space-y-5">
           <QuoteIcon className="mx-auto size-8 text-muted-foreground/50 fill-muted-foreground/20" />
-          <blockquote className="text-lg sm:text-xl font-medium italic leading-relaxed text-foreground">
+          <blockquote className="text-xl sm:text-2xl font-medium italic leading-relaxed text-foreground">
             &ldquo;{PROFILE.quote.text}&rdquo;
           </blockquote>
           <div className="flex items-center justify-center gap-3 font-mono text-xs tracking-widest text-muted-foreground">

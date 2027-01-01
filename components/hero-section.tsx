@@ -49,7 +49,7 @@ export function HeroSection() {
           {/* Double-framed Avatar with CRT glitch swap */}
           <div className="shrink-0 rounded-2xl border border-edge bg-card p-1">
             <div
-              className={`relative size-24 sm:size-28 overflow-hidden rounded-xl border border-border bg-background avatar-scanlines ${
+              className={`relative size-28 sm:size-32 overflow-hidden rounded-xl border border-border bg-background avatar-scanlines ${
                 isGlitching ? "avatar-glitch-active" : ""
               }`}
             >
@@ -75,7 +75,7 @@ export function HeroSection() {
             </button>
 
             <div className="flex items-center gap-2">
-              <h1 className="font-pixel text-2xl sm:text-3xl leading-none tracking-tight">
+              <h1 className="font-sans text-2xl sm:text-3xl font-semibold leading-none tracking-tight">
                 {PROFILE.name}
               </h1>
               <svg

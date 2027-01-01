@@ -9,7 +9,7 @@ export default function CertificationsPage() {
       <HatchedDivider />
 
       <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
-        <h1 className="font-pixel text-3xl">Certifications</h1>
+        <h1 className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight">Certifications</h1>
       </section>
 
       <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-5">
