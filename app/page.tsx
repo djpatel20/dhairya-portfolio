@@ -51,32 +51,34 @@ export default function HomePage() {
 
         {/* Centered Focus Card (matching jdhruv.dev's Spotify card layout) */}
         <div className="mt-7 flex flex-col items-center">
-          <Link
-            href="/projects"
-            className="group flex w-full max-w-sm items-center justify-between gap-3 rounded-xl border border-border bg-card p-3.5 shadow-sm transition-colors hover:border-foreground/30"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-foreground">
-                <Code2 className="size-5" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-                  <span className="size-1.5 rounded-full bg-emerald-500" />
-                  <span>{PROFILE.nowBuilding.label}</span>
+          <div className="w-full max-w-sm">
+            <Link
+              href="/projects"
+              className="group flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-card p-3.5 shadow-sm transition-colors hover:border-foreground/30"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-foreground">
+                  <Code2 className="size-5" />
                 </div>
-                <p className="truncate text-sm font-medium text-foreground">
-                  {PROFILE.nowBuilding.title}
-                </p>
-                <p className="truncate font-mono text-[11px] text-muted-foreground">
-                  {PROFILE.nowBuilding.subtitle}
-                </p>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+                    <span className="size-1.5 rounded-full bg-emerald-500" />
+                    <span>{PROFILE.nowBuilding.label}</span>
+                  </div>
+                  <p className="truncate text-sm font-medium text-foreground">
+                    {PROFILE.nowBuilding.title}
+                  </p>
+                  <p className="truncate font-mono text-[11px] text-muted-foreground">
+                    {PROFILE.nowBuilding.subtitle}
+                  </p>
+                </div>
               </div>
-            </div>
-            <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
-          </Link>
-          <span className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-            {PROJECTS.length} FEATURED PROJECTS
-          </span>
+              <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+            </Link>
+            <span className="mt-1.5 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              {PROJECTS.length} FEATURED PROJECTS
+            </span>
+          </div>
         </div>
       </section>
 
