@@ -50,8 +50,7 @@ export const PROFILE = {
   location: "Ahmedabad, India",
   subtitles: [
     "Software Engineer",
-    "Full-Stack Developer",
-    "Always Learning",
+    "Modern AI-Enabled Engineer",
   ],
   statusText: "Building · Ahmedabad, India",
   email: "pateldhairya2412@gmail.com",
@@ -60,8 +59,8 @@ export const PROFILE = {
   linkedinUrl: "https://linkedin.com/in/dhairya-patel-9a91a1180",
   resumeUrl: "/resume.pdf",
   aboutBullets: [
-    "I'm a Full-Stack Software Engineer based in Ahmedabad, building practical products at the intersection of modern web architecture and applied AI — from enterprise ERP migrations to real-time RBAC platforms and AI-powered tools.",
-    "At my core, I care deeply about clean, maintainable engineering: turning complex legacy systems into fast Next.js and NestJS applications, enforcing strict role-based security, and driving measurable code quality improvements.",
+    "I'm a Modern AI-Enabled Software Engineer based in Ahmedabad, building production-grade web applications, scalable full-stack systems, and applied AI products.",
+    "At my core, I care deeply about clean, maintainable engineering: turning complex legacy systems into fast Next.js and NestJS applications, enforcing strict role-based security, and leveraging AI workflows to ship with speed and precision.",
     "I see growth as continuous iteration — shipping real software, learning deeply from production challenges, and refining both craft and systems every day.",
   ],
   nowBuilding: {
@@ -70,8 +69,8 @@ export const PROFILE = {
     subtitle: "Next.js · TypeScript · NestJS · Gemini AI",
   },
   quote: {
-    text: "I was not born with a whole lot of natural talent... but I work hard and I never give up.",
-    author: "ROCK LEE",
+    text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
+    author: "ARISTOTLE",
   },
 };
 
@@ -84,7 +83,7 @@ export const EXPERIENCE_GROUPS: ExperienceGroup[] = [
         id: "sigma-se",
         role: "Software Engineer",
         type: "Full-time",
-        period: "01.2024—Present",
+        period: "01.2024—07.2026",
         bullets: [
           "Re-architected and migrated a 7-year-old legacy .NET ERP system onto a modern Next.js 14 + NestJS stack, significantly improving performance, maintainability, and scalability.",
           "Developed and shipped core ERP modules including asset management, rental agreements, purchase processing, and operational workflows.",
@@ -116,7 +115,7 @@ export const EDUCATION_ITEMS: EducationItem[] = [
     degree: "Bachelor of Engineering",
     field: "Computer Engineering",
     period: "2022—2025",
-    score: "CGPA: 7.09 / 10",
+    score: "CGPA: 7.59 / 10",
     details: [
       "Graduated in April 2025 with a Bachelor of Engineering in Computer Engineering from Gujarat Technological University (GTU), Ahmedabad.",
       "Focused on software engineering, database management systems, web technologies, and full-stack application development while working professionally.",
@@ -252,90 +251,5 @@ export const PROJECTS: ProjectItem[] = [
     category: "Full-Stack",
     accentFrom: "#3b0764",
     accentTo: "#1f1f22",
-  },
-  {
-    slug: "recursive-hierarchical-checklist",
-    title: "Recursive Hierarchical Checklist",
-    date: "11.2026",
-    description:
-      "Interactive hierarchical checklist supporting arbitrarily nested recursive task trees, parent-child state propagation, and clean TypeScript state modeling.",
-    tech: ["TypeScript", "React", "Vite", "CSS"],
-    githubUrl: "https://github.com/djpatel20/Recursive-Hierarchical-Checklist",
-    category: "Frontend",
-    accentFrom: "#14532d",
-    accentTo: "#052e16",
-  },
-  {
-    slug: "therootdeep-proj",
-    title: "TheRootDeep App",
-    date: "04.2026",
-    description:
-      "Component-driven React + Vite web application for RootDeep with responsive layouts and modern frontend tooling.",
-    tech: ["JavaScript", "React", "Vite", "ESLint"],
-    githubUrl: "https://github.com/djpatel20/theRootDeep_Proj",
-    category: "Frontend",
-    accentFrom: "#0c4a6e",
-    accentTo: "#082f49",
-  },
-  {
-    slug: "rootdeep",
-    title: "RootDeep Landing",
-    date: "03.2026",
-    description:
-      "Clean semantic HTML and CSS web experience for RootDeep, deployed on Vercel.",
-    tech: ["HTML", "CSS", "Vercel"],
-    liveUrl: "https://root-deep.vercel.app",
-    githubUrl: "https://github.com/djpatel20/rootDeep",
-    category: "Frontend",
-    accentFrom: "#1e293b",
-    accentTo: "#0f172a",
-  },
-  {
-    slug: "portfolio-v1",
-    title: "Portfolio v1",
-    date: "07.2026",
-    description:
-      "Recruiter-focused developer portfolio built with Next.js 15, TypeScript, Tailwind CSS, Framer Motion, and Shadcn/UI.",
-    tech: ["Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    githubUrl: "https://github.com/djpatel20/Portfolio",
-    category: "Frontend",
-    accentFrom: "#18181b",
-    accentTo: "#09090b",
-  },
-  {
-    slug: "ecom-react",
-    title: "E-Com React Storefront",
-    date: "03.2025",
-    description:
-      "Full-featured e-commerce practice storefront built with React and modern ecosystem libraries for cart, filtering, and product browsing.",
-    tech: ["JavaScript", "React", "Vite"],
-    githubUrl: "https://github.com/djpatel20/ecom-react",
-    category: "Frontend",
-    accentFrom: "#3f3f46",
-    accentTo: "#18181b",
-  },
-  {
-    slug: "pokemon-project",
-    title: "Pokédex Explorer",
-    date: "02.2025",
-    description:
-      "Interactive Pokédex app fetching live data from PokéAPI and displaying stats, types, and abilities in a responsive card grid.",
-    tech: ["JavaScript", "React", "Vite", "PokéAPI"],
-    githubUrl: "https://github.com/djpatel20/Pokemon_Project",
-    category: "Frontend",
-    accentFrom: "#7f1d1d",
-    accentTo: "#450a0a",
-  },
-  {
-    slug: "to-do-list",
-    title: "To-Do CRUD App",
-    date: "02.2025",
-    description:
-      "Clean task management application with full CRUD operations built with React and Vite.",
-    tech: ["JavaScript", "React", "Vite"],
-    githubUrl: "https://github.com/djpatel20/To_Do-List",
-    category: "Frontend",
-    accentFrom: "#1f2937",
-    accentTo: "#111827",
   },
 ];

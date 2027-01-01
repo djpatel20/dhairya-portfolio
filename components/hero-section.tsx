@@ -9,7 +9,7 @@ import { PROFILE } from "@/lib/portfolio-data";
 export function HeroSection() {
   const { useIllustrated, isGlitching, toggleAvatar } = useAvatar();
   const [subtitleIdx, setSubtitleIdx] = useState(0);
-  const [views, setViews] = useState(1420);
+  const [views, setViews] = useState(1428);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -19,19 +19,24 @@ export function HeroSection() {
   }, []);
 
   useEffect(() => {
-    // Subtle count-up animation on mount
-    let current = 1380;
-    const target = 1428;
-    const timer = setInterval(() => {
-      current += 4;
-      if (current >= target) {
-        setViews(target);
-        clearInterval(timer);
-      } else {
-        setViews(current);
-      }
-    }, 25);
-    return () => clearInterval(timer);
+    let active = true;
+    const key = "dp-view-counted";
+    const alreadyCounted = window.sessionStorage.getItem(key) === "1";
+
+    fetch("/api/views", { method: alreadyCounted ? "GET" : "POST" })
+      .then((res) => res.json())
+      .then((data: { views?: number }) => {
+        if (!active || typeof data.views !== "number") return;
+        setViews(data.views);
+        if (!alreadyCounted) {
+          window.sessionStorage.setItem(key, "1");
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (

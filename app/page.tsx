@@ -75,7 +75,7 @@ export default function HomePage() {
             <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
           </Link>
           <span className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-            {PROJECTS.length} REPOSITORIES ON GITHUB
+            {PROJECTS.length} FEATURED PROJECTS
           </span>
         </div>
       </section>
