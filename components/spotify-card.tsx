@@ -128,7 +128,7 @@ export function SpotifyCard() {
                 ? "Connecting to Spotify"
                 : data.configured
                   ? "Play a song on Spotify to show here"
-                  : "Add SPOTIFY_* env vars"}
+                  : "Add LASTFM_* or SPOTIFY_* env vars"}
           </p>
         </div>
       </div>

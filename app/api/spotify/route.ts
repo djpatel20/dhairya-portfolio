@@ -5,6 +5,7 @@ const NOW_PLAYING_ENDPOINT =
   "https://api.spotify.com/v1/me/player/currently-playing";
 const RECENTLY_PLAYED_ENDPOINT =
   "https://api.spotify.com/v1/me/player/recently-played?limit=1";
+const LASTFM_ENDPOINT = "https://ws.audioscrobbler.com/2.0/";
 
 interface SpotifyImage {
   url: string;
@@ -23,6 +24,61 @@ interface SpotifyTrack {
   };
   external_urls: {
     spotify: string;
+  };
+}
+
+interface LastFmTrack {
+  name?: string;
+  artist?: { "#text"?: string };
+  album?: { "#text"?: string };
+  image?: Array<{ "#text"?: string; size?: string }>;
+  url?: string;
+  "@attr"?: { nowplaying?: string };
+  date?: { uts?: string };
+}
+
+async function fetchFromLastFm(apiKey: string, username: string) {
+  const url = new URL(LASTFM_ENDPOINT);
+  url.searchParams.set("method", "user.getrecenttracks");
+  url.searchParams.set("user", username);
+  url.searchParams.set("api_key", apiKey);
+  url.searchParams.set("format", "json");
+  url.searchParams.set("limit", "1");
+
+  const res = await fetch(url.toString(), { cache: "no-store" });
+  if (!res.ok) return null;
+
+  const data = (await res.json()) as {
+    recenttracks?: { track?: LastFmTrack | LastFmTrack[] };
+  };
+  const rawTrack = data.recenttracks?.track;
+  const track = Array.isArray(rawTrack) ? rawTrack[0] : rawTrack;
+  if (!track?.name) return null;
+
+  const isPlaying = track["@attr"]?.nowplaying === "true";
+  const images = track.image ?? [];
+  const albumImageUrl =
+    images.find((i) => i.size === "extralarge")?.["#text"] ||
+    images.find((i) => i.size === "large")?.["#text"] ||
+    images[images.length - 1]?.["#text"] ||
+    "";
+
+  const syncedAt = isPlaying
+    ? new Date().toISOString()
+    : track.date?.uts
+      ? new Date(Number(track.date.uts) * 1000).toISOString()
+      : new Date().toISOString();
+
+  return {
+    configured: true,
+    provider: "lastfm",
+    isPlaying,
+    title: track.name,
+    artist: track.artist?.["#text"] ?? "",
+    album: track.album?.["#text"] ?? "",
+    albumImageUrl,
+    songUrl: track.url ?? "",
+    syncedAt,
   };
 }
 
@@ -58,6 +114,7 @@ function formatTrackResponse(
 ) {
   return {
     configured: true,
+    provider: "spotify",
     isPlaying,
     title: track.name,
     artist: track.artists.map((a) => a.name).join(", "),
@@ -69,6 +126,28 @@ function formatTrackResponse(
 }
 
 export async function GET() {
+  const lastFmKey = process.env.LASTFM_API_KEY;
+  const lastFmUser = process.env.LASTFM_USERNAME;
+
+  if (lastFmKey && lastFmUser) {
+    try {
+      const lastFmData = await fetchFromLastFm(lastFmKey, lastFmUser);
+      if (lastFmData) {
+        return NextResponse.json(lastFmData);
+      }
+      return NextResponse.json({
+        configured: true,
+        provider: "lastfm",
+        isPlaying: false,
+      });
+    } catch {
+      return NextResponse.json(
+        { configured: true, provider: "lastfm", isPlaying: false },
+        { status: 500 }
+      );
+    }
+  }
+
   const clientId = process.env.SPOTIFY_CLIENT_ID;
   const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
   const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN;
