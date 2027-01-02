@@ -17,7 +17,7 @@ import {
   EducationSection,
   ExperienceSection,
 } from "@/components/experience-education";
-import { LiveActivityCard } from "@/components/live-activity-card";
+import { LofiVinylCard } from "@/components/lofi-vinyl-card";
 import { PROFILE } from "@/lib/portfolio-data";
 
 export default function HomePage() {
@@ -52,8 +52,8 @@ export default function HomePage() {
             ))}
           </ul>
 
-          {/* Centered Live GitHub Activity Card */}
-          <LiveActivityCard />
+          {/* Centered Built-in Lo-Fi Vinyl Card */}
+          <LofiVinylCard />
         </div>
       </section>
 
