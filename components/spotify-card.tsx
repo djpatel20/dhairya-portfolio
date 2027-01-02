@@ -105,7 +105,9 @@ export function SpotifyCard() {
                   ? "Now playing"
                   : hasTrack
                     ? "Last played"
-                    : "Spotify"}
+                    : data.configured
+                      ? "Spotify connected"
+                      : "Spotify"}
             </span>
           </div>
 
@@ -114,7 +116,9 @@ export function SpotifyCard() {
               ? data?.title
               : data === null
                 ? "Loading track..."
-                : "Not synced yet"}
+                : data.configured
+                  ? "No recent tracks"
+                  : "Not synced yet"}
           </p>
 
           <p className="truncate text-xs text-muted-foreground">
@@ -122,7 +126,9 @@ export function SpotifyCard() {
               ? data?.artist
               : data === null
                 ? "Connecting to Spotify"
-                : "Add SPOTIFY_* env vars"}
+                : data.configured
+                  ? "Play a song on Spotify to show here"
+                  : "Add SPOTIFY_* env vars"}
           </p>
         </div>
       </div>
@@ -147,7 +153,11 @@ export function SpotifyCard() {
           cardInner
         )}
         <span className="mt-1.5 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-          {syncedTime ? `SYNCED ${syncedTime}` : "SPOTIFY ACTIVITY"}
+          {syncedTime
+            ? `SYNCED ${syncedTime}`
+            : data?.configured
+              ? "SPOTIFY SYNCED"
+              : "SPOTIFY ACTIVITY"}
         </span>
       </div>
     </div>
