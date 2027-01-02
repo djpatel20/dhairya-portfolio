@@ -8,12 +8,14 @@ export default function CertificationsPage() {
     <>
       <HatchedDivider />
 
-      <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
-        <h1 className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight">Certifications</h1>
+      <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-3">
+        <h1 className="font-pixel text-3xl font-semibold tracking-tight text-foreground">
+          Certifications
+        </h1>
       </section>
 
-      <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-5">
-        <p className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
+      <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-4">
+        <p className="font-mono text-sm leading-relaxed text-muted-foreground">
           Verified certifications and technical specializations across cloud
           infrastructure, AI fundamentals, and object-oriented programming.
         </p>

@@ -15,8 +15,13 @@ export function PixelCat() {
       className="relative flex size-20 items-center justify-center rounded-md transition-transform active:scale-95 cursor-pointer select-none"
     >
       {!awake && (
-        <span className="animate-zzz pointer-events-none absolute top-0.5 right-3 font-pixel text-[11px] text-muted-foreground">
-          zz
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0.5 right-2.5 flex items-end gap-0.5 font-pixel text-[10px] text-muted-foreground"
+        >
+          <span className="animate-zzz">z</span>
+          <span className="animate-zzz [animation-delay:0.35s] text-[11px]">z</span>
+          <span className="animate-zzz [animation-delay:0.7s] text-xs">z</span>
         </span>
       )}
 

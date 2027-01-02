@@ -14,24 +14,28 @@ const ThemeContext = createContext<ThemeContextValue>({
   toggleTheme: () => {},
 });
 
+function applyThemeToDocument(theme: Theme) {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  document.documentElement.classList.toggle("light", theme === "light");
+  document.documentElement.style.colorScheme = theme;
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("dp-theme") as Theme | null;
     const initial: Theme = saved === "light" ? "light" : "dark";
-    setTheme(initial);
-    document.documentElement.classList.toggle("dark", initial === "dark");
-    document.documentElement.classList.toggle("light", initial === "light");
-    document.documentElement.style.colorScheme = initial;
+    applyThemeToDocument(initial);
+    if (initial !== "dark") {
+      queueMicrotask(() => setTheme(initial));
+    }
   }, []);
 
   const toggleTheme = () => {
     setTheme((prev) => {
       const next: Theme = prev === "dark" ? "light" : "dark";
-      document.documentElement.classList.toggle("dark", next === "dark");
-      document.documentElement.classList.toggle("light", next === "light");
-      document.documentElement.style.colorScheme = next;
+      applyThemeToDocument(next);
       window.localStorage.setItem("dp-theme", next);
       return next;
     });

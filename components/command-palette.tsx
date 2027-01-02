@@ -18,23 +18,15 @@ import { useTheme } from "./theme-provider";
 import { PROFILE } from "@/lib/portfolio-data";
 
 export function CommandPalette({
-  open,
   onClose,
   onToggleAvatar,
 }: {
-  open: boolean;
   onClose: () => void;
   onToggleAvatar?: () => void;
 }) {
   const router = useRouter();
   const { toggleTheme } = useTheme();
   const [query, setQuery] = useState("");
-
-  useEffect(() => {
-    if (open) setQuery("");
-  }, [open]);
-
-  if (!open) return null;
 
   const q = query.trim().toLowerCase();
 
@@ -202,6 +194,21 @@ export function CommandPalette({
                 No matching commands found.
               </p>
             )}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-edge bg-secondary/40 px-3.5 py-2 font-mono text-[11px] text-muted-foreground">
+          <div className="flex items-center gap-1.5">
+            <span>Go to Page</span>
+            <kbd className="rounded border border-border bg-card px-1.5 py-0.5 text-[10px] text-foreground">
+              ↵
+            </kbd>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span>Exit</span>
+            <kbd className="rounded border border-border bg-card px-1.5 py-0.5 text-[10px] text-foreground">
+              Esc
+            </kbd>
+          </div>
         </div>
       </div>
     </div>

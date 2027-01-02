@@ -28,7 +28,7 @@
   --code: #f4f4f5;
   --code-highlight: #e4e4e7;
   --code-number: #71717b;
-  --pattern-foreground: rgba(0, 0, 0, 0.08);
+  --pattern-foreground: rgba(0, 0, 0, 0.06);
 }
 
 .dark {
@@ -57,10 +57,10 @@
   --code: #111114;
   --code-highlight: #1f1f22;
   --code-number: #71717b;
-  --pattern-foreground: rgba(255, 255, 255, 0.085);
+  --pattern-foreground: rgba(255, 255, 255, 0.075);
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -130,10 +130,20 @@ body {
   bottom: 0;
 }
 
-/* Hatched diagonal divider */
+/* Full-bleed hatched diagonal divider matching jdhruv.dev */
 .hatched-divider {
+  position: relative;
   height: 1.5rem;
   width: 100%;
+}
+
+.hatched-divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -100vw;
+  width: 200vw;
   background-image: repeating-linear-gradient(
     315deg,
     var(--pattern-foreground) 0,
@@ -142,13 +152,14 @@ body {
     transparent 50%
   );
   background-size: 10px 10px;
+  pointer-events: none;
 }
 
 /* Dotted matrix banner */
 .dot-matrix-pattern {
   background-image: radial-gradient(
     circle,
-    color-mix(in oklab, var(--muted-foreground) 45%, transparent) 1px,
+    color-mix(in oklab, var(--muted-foreground) 40%, transparent) 1px,
     transparent 1px
   );
   background-size: 10px 10px;
@@ -213,7 +224,7 @@ body {
 @keyframes float-zzz {
   0%, 100% {
     transform: translateY(0px);
-    opacity: 0.5;
+    opacity: 0.45;
   }
   50% {
     transform: translateY(-4px);

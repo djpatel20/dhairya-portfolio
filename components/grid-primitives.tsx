@@ -33,8 +33,8 @@ export function Crosshair({
       aria-hidden="true"
       className={`pointer-events-none absolute ${posClasses} z-20 flex size-3 items-center justify-center`}
     >
-      <span className="absolute h-3 w-[1px] bg-zinc-400 dark:bg-zinc-500" />
-      <span className="absolute h-[1px] w-3 bg-zinc-400 dark:bg-zinc-500" />
+      <span className="absolute h-3 w-[1px] bg-zinc-300 dark:bg-zinc-500" />
+      <span className="absolute h-[1px] w-3 bg-zinc-300 dark:bg-zinc-500" />
     </span>
   );
 }
@@ -44,7 +44,7 @@ export function PixelMonogram({ text = "DP" }: { text?: string }) {
     return (
       <svg
         viewBox="0 0 28 16"
-        className="h-5 w-auto text-foreground"
+        className="h-8 w-auto text-foreground"
         fill="currentColor"
         shapeRendering="crispEdges"
         aria-label="DP"

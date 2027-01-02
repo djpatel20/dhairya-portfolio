@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Eye, RefreshCcw } from "lucide-react";
+import { Contrast, Eye, X } from "lucide-react";
 import { Crosshair } from "./grid-primitives";
 import { useAvatar } from "./site-shell";
 import { PROFILE } from "@/lib/portfolio-data";
@@ -10,6 +10,7 @@ export function HeroSection() {
   const { useIllustrated, isGlitching, toggleAvatar } = useAvatar();
   const [subtitleIdx, setSubtitleIdx] = useState(0);
   const [views, setViews] = useState(1428);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -39,48 +40,73 @@ export function HeroSection() {
     };
   }, []);
 
-  return (
-    <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after relative">
-      <Crosshair position="top-left" />
-      <Crosshair position="top-right" />
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxOpen]);
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5">
-        <div className="flex items-center gap-4 sm:gap-5">
-          {/* Double-framed Avatar with CRT glitch swap */}
-          <div className="shrink-0 rounded-2xl border border-edge bg-card p-1">
-            <div
-              className={`relative size-28 sm:size-32 overflow-hidden rounded-xl border border-border bg-background avatar-scanlines ${
+  const avatarSrc = useIllustrated ? "/pfp1.png" : "/pfp2.jpg";
+
+  return (
+    <>
+      <section className="mx-auto flex w-full md:max-w-3xl border-x border-edge screen-line-after relative">
+        <Crosshair position="top-left" />
+        <Crosshair position="top-right" />
+
+        {/* Left Avatar Column */}
+        <div className="shrink-0 border-r border-edge p-3 sm:p-5">
+          <div className="rounded-[12px] border border-border bg-card p-[4px]">
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              aria-label="Open profile picture"
+              aria-haspopup="dialog"
+              className={`relative block size-24 sm:size-32 overflow-hidden rounded-[8px] bg-background avatar-scanlines cursor-pointer focus:outline-none ${
                 isGlitching ? "avatar-glitch-active" : ""
               }`}
             >
               <img
-                src={useIllustrated ? "/pfp1.png" : "/pfp2.jpg"}
+                src={avatarSrc}
                 alt={PROFILE.name}
                 className={`size-full object-cover ${
                   useIllustrated ? "" : "scale-110 object-top"
                 }`}
               />
-            </div>
+            </button>
           </div>
+        </div>
 
-          <div className="space-y-1">
+        {/* Right Info Column */}
+        <div className="flex flex-1 flex-col justify-between p-3 sm:p-5 min-w-0">
+          <div className="flex items-center justify-between">
             <button
               type="button"
               onClick={toggleAvatar}
               title="Switch Avatar [P]"
               aria-label="Toggle illustrated avatar"
-              className="mb-1 inline-flex size-5 items-center justify-center rounded-full border border-border bg-secondary/70 text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground cursor-pointer"
+              className="inline-flex size-5 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground cursor-pointer"
             >
-              <RefreshCcw className="size-2.5" />
+              <Contrast className="size-3.5" />
             </button>
 
+            <div className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+              <Eye className="size-3.5" />
+              <span>{views.toLocaleString()}</span>
+            </div>
+          </div>
+
+          <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <h1 className="font-sans text-2xl sm:text-3xl font-semibold leading-none tracking-tight">
+              <h1 className="font-pixel text-2xl sm:text-3xl font-bold leading-none tracking-tight text-foreground">
                 {PROFILE.name}
               </h1>
               <svg
                 viewBox="0 0 24 24"
-                className="size-5 shrink-0 text-[#3080ff]"
+                className="size-[18px] shrink-0 text-[#3080ff]"
                 fill="currentColor"
                 aria-label="Verified"
               >
@@ -88,25 +114,47 @@ export function HeroSection() {
               </svg>
             </div>
 
-            <p className="text-sm text-muted-foreground transition-opacity duration-300">
+            <p className="font-mono text-sm text-muted-foreground transition-opacity duration-300">
               {PROFILE.subtitles[subtitleIdx]}
             </p>
 
             <div className="flex items-center gap-2 pt-0.5 font-mono text-xs text-muted-foreground">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-              </span>
+              <span className="size-2 rounded-full bg-muted-foreground/50" />
               <span>{PROFILE.statusText}</span>
             </div>
           </div>
         </div>
+      </section>
 
-        <div className="flex items-center gap-1.5 self-start font-mono text-xs text-muted-foreground">
-          <Eye className="size-3.5" />
-          <span>{views.toLocaleString()}</span>
+      {/* Avatar Lightbox Modal */}
+      {lightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={PROFILE.name}
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-sm w-full rounded-2xl border border-border bg-card p-2 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Close"
+              className="absolute right-3 top-3 z-10 rounded-full bg-black/60 p-1.5 text-white hover:bg-black/80 cursor-pointer"
+            >
+              <X className="size-4" />
+            </button>
+            <img
+              src={avatarSrc}
+              alt={PROFILE.name}
+              className="w-full rounded-xl object-cover"
+            />
+          </div>
         </div>
-      </div>
-    </section>
+      )}
+    </>
   );
 }

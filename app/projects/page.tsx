@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { ExternalLink } from "lucide-react";
 import { GitHubIcon, HatchedDivider } from "@/components/grid-primitives";
 import { PROJECTS, type ProjectItem } from "@/lib/portfolio-data";
 
@@ -10,12 +9,11 @@ const CATEGORIES = ["All", "Full-Stack", "AI", "Frontend"] as const;
 function ProjectPreview({ project }: { project: ProjectItem }) {
   return (
     <div
-      className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border p-3 flex flex-col justify-between"
+      className="relative h-52 w-full overflow-hidden rounded-lg border border-border p-3 flex flex-col justify-between"
       style={{
         background: `linear-gradient(135deg, ${project.accentFrom}, ${project.accentTo})`,
       }}
     >
-      {/* Subtle dot grid overlay */}
       <div
         className="pointer-events-none absolute inset-0 opacity-20"
         style={{
@@ -25,7 +23,6 @@ function ProjectPreview({ project }: { project: ProjectItem }) {
         }}
       />
 
-      {/* Mini browser frame */}
       <div className="relative z-10 flex h-full flex-col overflow-hidden rounded-md border border-white/15 bg-zinc-950/85 backdrop-blur-xs shadow-lg">
         <div className="flex items-center justify-between border-b border-white/10 px-2.5 py-1.5">
           <div className="flex items-center gap-1">
@@ -70,12 +67,14 @@ export default function ProjectsPage() {
     <>
       <HatchedDivider />
 
-      <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-6">
-        <h1 className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight">Projects</h1>
+      <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-3">
+        <h1 className="font-pixel text-3xl font-semibold tracking-tight text-foreground">
+          Projects
+        </h1>
       </section>
 
-      <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-5">
-        <p className="text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
+      <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after px-4 py-4">
+        <p className="font-mono text-sm leading-relaxed text-muted-foreground">
           Projects I&apos;ve built along the way — from enterprise RBAC platforms
           and AI-powered tools to motion-driven frontends and full-stack web
           applications.
@@ -87,7 +86,7 @@ export default function ProjectsPage() {
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`rounded-md border px-2.5 py-1 font-mono text-xs transition-colors cursor-pointer ${
+              className={`rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors cursor-pointer ${
                 activeCategory === cat
                   ? "border-foreground bg-foreground text-background"
                   : "border-border bg-card text-muted-foreground hover:text-foreground"
@@ -100,14 +99,18 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after p-4">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <section className="relative mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after p-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px -translate-x-1/2 bg-edge sm:block"
+        />
+        <div className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {filtered.map((project) => (
             <article
               key={project.slug}
-              className="flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card"
+              className="flex flex-col justify-between overflow-hidden rounded-xl border border-dashed border-border bg-background/80 p-2"
             >
-              <div className="p-3.5 space-y-3.5">
+              <div className="space-y-3 p-1.5">
                 <ProjectPreview project={project} />
 
                 <div className="space-y-2">
@@ -128,7 +131,7 @@ export default function ProjectsPage() {
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-md border border-border bg-secondary/70 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                        className="rounded-sm border border-border bg-zinc-50 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-muted-foreground"
                       >
                         {t}
                       </span>
@@ -137,20 +140,19 @@ export default function ProjectsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 border-t border-border divide-x divide-border text-sm">
+              <div className="mt-2 grid grid-cols-2 border-t border-border divide-x divide-border text-sm">
                 {project.liveUrl ? (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    className="flex items-center justify-center py-2.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
-                    <ExternalLink className="size-3.5" />
-                    <span>Live link</span>
+                    Live link
                   </a>
                 ) : (
-                  <span className="flex items-center justify-center gap-1.5 py-2.5 text-muted-foreground/40 select-none">
-                    <span>Repo only</span>
+                  <span className="flex items-center justify-center py-2.5 text-muted-foreground/40 select-none">
+                    Repo only
                   </span>
                 )}
 

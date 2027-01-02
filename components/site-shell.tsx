@@ -88,27 +88,28 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
         <HatchedDivider />
 
-        <footer className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after relative">
-          <Crosshair position="bottom-left" />
-          <Crosshair position="bottom-right" />
-          <div className="flex items-center justify-between px-4 py-5">
-            <div className="font-mono text-[12px] leading-relaxed text-muted-foreground">
-              <p>© 2027 {PROFILE.handle}</p>
-              <p>Built with love, Next.js and Coffee</p>
+        <footer className="mx-auto w-full md:max-w-3xl pb-2">
+          <div className="border-x border-edge screen-line-after relative">
+            <Crosshair position="bottom-left" />
+            <Crosshair position="bottom-right" />
+            <div className="flex items-center justify-between px-4 py-5">
+              <div className="font-mono text-[12px] leading-relaxed text-muted-foreground">
+                <p>© 2027 {PROFILE.handle}</p>
+                <p>Built with love, Next.js and Coffee</p>
+              </div>
+              <PixelCat />
             </div>
-            <PixelCat />
           </div>
+
+          <DotMatrixBanner />
         </footer>
 
-        <div className="pb-2">
-          <DotMatrixBanner />
-        </div>
-
-        <CommandPalette
-          open={cmdOpen}
-          onClose={() => setCmdOpen(false)}
-          onToggleAvatar={toggleAvatar}
-        />
+        {cmdOpen && (
+          <CommandPalette
+            onClose={() => setCmdOpen(false)}
+            onToggleAvatar={toggleAvatar}
+          />
+        )}
       </div>
     </AvatarContext.Provider>
   );
