@@ -17,7 +17,7 @@ import {
   EducationSection,
   ExperienceSection,
 } from "@/components/experience-education";
-import { SpotifyCard } from "@/components/spotify-card";
+import { LiveActivityCard } from "@/components/live-activity-card";
 import { PROFILE } from "@/lib/portfolio-data";
 
 export default function HomePage() {
@@ -52,8 +52,8 @@ export default function HomePage() {
             ))}
           </ul>
 
-          {/* Centered Spotify Card (matching jdhruv.dev) */}
-          <SpotifyCard />
+          {/* Centered Live GitHub Activity Card */}
+          <LiveActivityCard />
         </div>
       </section>
 
