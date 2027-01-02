@@ -11,6 +11,10 @@ import {
   HatchedDivider,
   LinkedInIcon,
 } from "@/components/grid-primitives";
+import {
+  BlurFadeIn,
+  MagneticPill,
+} from "@/components/motion-primitives";
 import { HeroSection } from "@/components/hero-section";
 import { GitHubActivity } from "@/components/github-activity";
 import {
@@ -39,53 +43,57 @@ export default function HomePage() {
 
       {/* About Section */}
       <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after">
-        <header className="screen-line-after px-4 py-2">
-          <h2 className="font-pixel text-3xl font-semibold tracking-tight text-foreground">
-            About
-          </h2>
-        </header>
+        <BlurFadeIn>
+          <header className="screen-line-after px-4 py-2">
+            <h2 className="font-pixel text-3xl font-semibold tracking-tight text-foreground">
+              About
+            </h2>
+          </header>
 
-        <div className="px-4 py-4">
-          <ul className="space-y-3 pl-4 font-mono text-sm leading-relaxed text-foreground list-disc">
-            {PROFILE.aboutBullets.map((bullet, idx) => (
-              <li key={idx}>{bullet}</li>
-            ))}
-          </ul>
+          <div className="px-4 py-4">
+            <ul className="space-y-3 pl-4 font-mono text-sm leading-relaxed text-foreground list-disc">
+              {PROFILE.aboutBullets.map((bullet, idx) => (
+                <li key={idx}>{bullet}</li>
+              ))}
+            </ul>
 
-          {/* Centered Interactive Dev Vibe / Currently Exploring Card */}
-          <DevVibeCard />
-        </div>
+            {/* Centered Interactive Dev Vibe / Currently Exploring Card */}
+            <DevVibeCard />
+          </div>
+        </BlurFadeIn>
       </section>
 
       <HatchedDivider />
 
       {/* Connect Section */}
       <section className="mx-auto w-full md:max-w-3xl border-x border-edge screen-line-after">
-        <header className="screen-line-after px-4 py-2">
-          <h2 className="font-pixel text-3xl font-semibold tracking-tight text-foreground">
-            Connect
-          </h2>
-        </header>
+        <BlurFadeIn delay={0.05}>
+          <header className="screen-line-after px-4 py-2">
+            <h2 className="font-pixel text-3xl font-semibold tracking-tight text-foreground">
+              Connect
+            </h2>
+          </header>
 
-        <div className="px-4 py-4">
-          <div className="flex flex-wrap gap-3">
-            {connectLinks.map((item) => {
-              const Icon = item.icon;
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target={item.external ? "_blank" : undefined}
-                  rel={item.external ? "noreferrer" : undefined}
-                  className="inline-flex h-9 items-center gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-3 text-xs font-medium text-foreground shadow-sm transition-all hover:shadow-md"
-                >
-                  <Icon className="size-3.5 text-foreground" />
-                  <span>{item.label}</span>
-                </a>
-              );
-            })}
+          <div className="px-4 py-4">
+            <div className="flex flex-wrap gap-3">
+              {connectLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <MagneticPill
+                    key={item.label}
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noreferrer" : undefined}
+                    className="inline-flex h-9 items-center gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-3 text-xs font-medium text-foreground shadow-sm transition-all hover:border-foreground/30 hover:shadow-md"
+                  >
+                    <Icon className="size-3.5 text-foreground" />
+                    <span>{item.label}</span>
+                  </MagneticPill>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </BlurFadeIn>
       </section>
 
       <HatchedDivider />

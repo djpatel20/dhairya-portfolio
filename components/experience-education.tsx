@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronsUpDown, Code2, GraduationCap } from "lucide-react";
 import {
   EDUCATION_ITEMS,
@@ -63,15 +64,23 @@ export function ExperienceSection() {
                       <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground mt-1" />
                     </button>
 
-                    {isOpen && (
-                      <ul className="ml-9 list-disc space-y-1.5 pl-4 text-sm text-muted-foreground">
-                        {item.bullets.map((b, idx) => (
-                          <li key={idx} className="leading-relaxed">
-                            {b}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.ul
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                          className="ml-9 list-disc space-y-1.5 overflow-hidden pl-4 text-sm text-muted-foreground"
+                        >
+                          {item.bullets.map((b, idx) => (
+                            <li key={idx} className="leading-relaxed">
+                              {b}
+                            </li>
+                          ))}
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
 
                     <div className="ml-9 flex flex-wrap gap-1.5 pt-0.5">
                       {item.tech.map((t) => (
@@ -153,15 +162,23 @@ export function EducationSection() {
                   <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground mt-1" />
                 </button>
 
-                {isOpen && (
-                  <ul className="ml-9 mt-2 list-disc space-y-1.5 pl-4 text-sm text-muted-foreground">
-                    {edu.details.map((d, idx) => (
-                      <li key={idx} className="leading-relaxed">
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.ul
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="ml-9 mt-2 list-disc space-y-1.5 overflow-hidden pl-4 text-sm text-muted-foreground"
+                    >
+                      {edu.details.map((d, idx) => (
+                        <li key={idx} className="leading-relaxed">
+                          {d}
+                        </li>
+                      ))}
+                    </motion.ul>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           );

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Contrast, Eye, X } from "lucide-react";
 import { Crosshair } from "./grid-primitives";
+import { AnimatedSubtitle } from "./motion-primitives";
 import { useAvatar } from "./site-shell";
 import { PROFILE } from "@/lib/portfolio-data";
 
@@ -114,9 +115,7 @@ export function HeroSection() {
               </svg>
             </div>
 
-            <p className="font-mono text-sm text-muted-foreground transition-opacity duration-300">
-              {PROFILE.subtitles[subtitleIdx]}
-            </p>
+            <AnimatedSubtitle text={PROFILE.subtitles[subtitleIdx]} />
 
             <div className="flex items-center gap-2 pt-0.5 font-mono text-xs text-muted-foreground">
               <span className="size-2 rounded-full bg-muted-foreground/50" />

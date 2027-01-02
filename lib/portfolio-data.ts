@@ -29,7 +29,7 @@ export interface ProjectItem {
   date: string;
   description: string;
   tech: string[];
-  image: string;
+  image?: string;
   liveUrl?: string;
   githubUrl: string;
   category: "Full-Stack" | "AI" | "Frontend";
@@ -212,7 +212,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Full-stack web application pairing a modern React + TypeScript frontend with a structured Node.js backend API and clean editorial storefront experience.",
     tech: ["TypeScript", "React", "Vite", "Node.js", "Express"],
-    image: "/projects/bloome.png",
+    image: "/projects/bloome-by-her.png",
     liveUrl: "https://bloome-by-her.vercel.app",
     githubUrl: "https://github.com/djpatel20/Bloome-by-her",
     category: "Full-Stack",
