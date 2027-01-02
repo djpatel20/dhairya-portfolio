@@ -6,6 +6,7 @@ import { CommandPalette } from "./command-palette";
 import { Crosshair, DotMatrixBanner, HatchedDivider } from "./grid-primitives";
 import { PixelCat } from "./pixel-cat";
 import { PROFILE } from "@/lib/portfolio-data";
+import { playGlitchSound } from "@/lib/sounds";
 
 interface AvatarContextValue {
   useIllustrated: boolean;
@@ -30,6 +31,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   const toggleAvatar = () => {
     if (isGlitching) return;
+    playGlitchSound();
     setIsGlitching(true);
     setTimeout(() => {
       setUseIllustrated((v) => !v);

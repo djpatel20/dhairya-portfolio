@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { playSwitchSound } from "@/lib/sounds";
 
 type Theme = "dark" | "light";
 
@@ -33,12 +34,24 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => {
-      const next: Theme = prev === "dark" ? "light" : "dark";
-      applyThemeToDocument(next);
-      window.localStorage.setItem("dp-theme", next);
-      return next;
-    });
+    playSwitchSound();
+    const update = () => {
+      setTheme((prev) => {
+        const next: Theme = prev === "dark" ? "light" : "dark";
+        applyThemeToDocument(next);
+        window.localStorage.setItem("dp-theme", next);
+        return next;
+      });
+    };
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+    if (typeof doc.startViewTransition === "function") {
+      doc.startViewTransition(update);
+    } else {
+      update();
+    }
   };
 
   useEffect(() => {

@@ -29,6 +29,7 @@ export interface ProjectItem {
   date: string;
   description: string;
   tech: string[];
+  image: string;
   liveUrl?: string;
   githubUrl: string;
   category: "Full-Stack" | "AI" | "Frontend";
@@ -166,6 +167,8 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Production-grade RBAC CRM task management platform featuring atomic MongoDB workflow transitions, optimistic concurrency control, real-time Socket.IO alerts, Kanban DnD, CSV export, and Docker.",
     tech: ["TypeScript", "React", "Node.js", "Express", "MongoDB", "Socket.IO", "Docker"],
+    image: "/projects/actowiz.png",
+    liveUrl: "https://actowiz-task-management-system.vercel.app",
     githubUrl: "https://github.com/djpatel20/actowiz-task-management-system",
     category: "Full-Stack",
     accentFrom: "#18181b",
@@ -179,6 +182,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "AI-assisted contract review platform for identifying, categorizing, and explaining potential legal and business risks with authenticated workflows and Prisma persistence.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "NextAuth"],
+    image: "/projects/contract-risk.png",
     liveUrl: "https://ai-contract-risk-analyzer-ten.vercel.app",
     githubUrl: "https://github.com/djpatel20/ai-contract-risk-analyzer",
     category: "AI",
@@ -193,6 +197,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "B2B social network and business directory connecting manufacturers, suppliers, and verified buyers with wholesale product catalogues, feeds, and quotation inquiries.",
     tech: ["TypeScript", "React", "Node.js", "Express", "RBAC"],
+    image: "/projects/twintell.png",
     liveUrl: "https://twintell.vercel.app",
     githubUrl: "https://github.com/djpatel20/twintell",
     category: "Full-Stack",
@@ -201,51 +206,13 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    slug: "renly-ai",
-    title: "Renly AI",
-    date: "07.2026",
-    description:
-      "AI-powered image generation and editing suite built with Next.js and Google Gemini AI — supporting text-to-image, mask editing, virtual try-on, logo & sticker generation.",
-    tech: ["Next.js", "TypeScript", "Gemini AI", "Prisma", "Tailwind CSS"],
-    githubUrl: "https://github.com/djpatel20/renly-ai",
-    category: "AI",
-    accentFrom: "#2e1065",
-    accentTo: "#1e1b4b",
-    featured: true,
-  },
-  {
-    slug: "suppli-group-website",
-    title: "Suppli Group Website",
-    date: "01.2027",
-    description:
-      "Production corporate website for Suppli Group built with React 19, React Router 7, GSAP animations, Lenis smooth scroll, and automated SEO page generation.",
-    tech: ["React 19", "Vite", "React Router 7", "GSAP", "Lenis"],
-    liveUrl: "https://suppli-group-website.vercel.app",
-    githubUrl: "https://github.com/djpatel20/suppli-group-website",
-    category: "Frontend",
-    accentFrom: "#1c1917",
-    accentTo: "#292524",
-  },
-  {
-    slug: "suppli-tetris-motion",
-    title: "Suppli Tetris Motion",
-    date: "12.2026",
-    description:
-      "Motion-first, Tetris-inspired interactive homepage concept engineered with Vite, TypeScript, vanilla DOM manipulation, and GSAP ScrollTrigger.",
-    tech: ["TypeScript", "Vite", "GSAP", "ScrollTrigger"],
-    liveUrl: "https://suppli-tetris-motion.vercel.app",
-    githubUrl: "https://github.com/djpatel20/suppli-tetris-motion",
-    category: "Frontend",
-    accentFrom: "#09090b",
-    accentTo: "#27272a",
-  },
-  {
     slug: "bloome-by-her",
     title: "Bloome by Her",
     date: "08.2026",
     description:
       "Full-stack web application pairing a modern React + TypeScript frontend with a structured Node.js backend API and clean editorial storefront experience.",
     tech: ["TypeScript", "React", "Vite", "Node.js", "Express"],
+    image: "/projects/bloome.png",
     liveUrl: "https://bloome-by-her.vercel.app",
     githubUrl: "https://github.com/djpatel20/Bloome-by-her",
     category: "Full-Stack",

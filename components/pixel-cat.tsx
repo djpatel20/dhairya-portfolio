@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { playMeowSound } from "@/lib/sounds";
 
 export function PixelCat() {
   const [awake, setAwake] = useState(false);
@@ -11,7 +12,10 @@ export function PixelCat() {
       role="button"
       aria-label="Pixel art cat"
       title={awake ? "Click to let the cat sleep" : "Click to wake the cat"}
-      onClick={() => setAwake((v) => !v)}
+      onClick={() => {
+        playMeowSound();
+        setAwake((v) => !v);
+      }}
       className="relative flex size-20 items-center justify-center rounded-md transition-transform active:scale-95 cursor-pointer select-none"
     >
       {!awake && (
